@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Celebration from "./Celebration";
 import Snow from "./Snow";
+import Logo from "./Logo";
 
 export type PuzzleData = {
   cols: number;
@@ -92,6 +93,7 @@ export default function PuzzleBoard({
           </Link>
         </nav>
         <header className="mt-6 text-center">
+          <Logo size={56} progress={data.unlockedCount} className="mx-auto mb-3" />
           <h1 className="gold-text text-4xl font-semibold italic">Le puzzle</h1>
           <p className="mt-2 text-sm text-cocoa/80">
             {data.complete

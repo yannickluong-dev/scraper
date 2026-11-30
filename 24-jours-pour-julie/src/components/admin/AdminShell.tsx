@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Logo from "../Logo";
 
 const LINKS = [
   { href: "/admin", label: "Tableau de bord" },
@@ -19,7 +20,8 @@ export default function AdminShell({ children, title, actions }: { children: Rea
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-gold/30 bg-cream/90 backdrop-blur safe-top">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 pb-2">
-          <Link href="/admin" className="font-display text-lg italic text-cocoa-dark">
+          <Link href="/admin" className="flex items-center gap-2 font-display text-lg italic text-cocoa-dark">
+            <Logo size={30} />
             24 jours · Admin
           </Link>
           <button type="button" onClick={logout} className="text-xs text-cocoa/80 underline underline-offset-4">

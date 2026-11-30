@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import Snow from "./Snow";
 import Sparkles from "./Sparkles";
+import Logo from "./Logo";
 
 export default function PinLogin({ title, snowEnabled }: { title: string; snowEnabled: boolean }) {
   const [pin, setPin] = useState("");
@@ -55,9 +56,7 @@ export default function PinLogin({ title, snowEnabled }: { title: string; snowEn
         className="paper relative z-10 w-full max-w-sm rounded-[28px] px-7 pb-9 pt-10 text-center gold-border"
       >
         <Sparkles count={4} />
-        <div aria-hidden className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-cream text-2xl gold-border">
-          ❄
-        </div>
+        <Logo size={92} className="mx-auto mb-5 drop-shadow-[0_6px_14px_rgba(118,84,56,0.18)]" />
         <h1 className="gold-text text-[2rem] leading-tight font-semibold italic">{title}</h1>
         <p className="mt-3 text-sm text-cocoa/80">Entre ton code secret pour ouvrir ton calendrier.</p>
 

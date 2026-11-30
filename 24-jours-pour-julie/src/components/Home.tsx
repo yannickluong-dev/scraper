@@ -10,6 +10,7 @@ import DayReveal from "./DayReveal";
 import Countdown from "./Countdown";
 import Letter from "./Letter";
 import Sparkles from "./Sparkles";
+import Logo from "./Logo";
 
 export type CalendarData = {
   settings: {
@@ -94,7 +95,15 @@ export default function Home({ data }: { data: CalendarData }) {
           </div>
         </nav>
 
-        <header className="relative mt-8 text-center">
+        <header className="relative mt-6 text-center">
+          <motion.div
+            initial={anim ? { opacity: 0, scale: 0.85 } : false}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            className="mb-4 flex justify-center"
+          >
+            <Logo size={78} progress={data.openedCount} title={`${data.openedCount} enveloppes ouvertes sur 24`} className="drop-shadow-[0_6px_14px_rgba(118,84,56,0.18)]" />
+          </motion.div>
           <motion.h1
             initial={anim ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
