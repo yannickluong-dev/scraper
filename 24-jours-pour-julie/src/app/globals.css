@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --color-champagne: #d4b483;
+  --color-champagne-light: #e8d5b5;
+  --color-cream: #f7efe3;
+  --color-cocoa: #765438;
+  --color-cocoa-dark: #553b26;
+  --color-gold: #b3976c;
+  --color-ivory: #fffaf2;
+  --color-rose: #c98a7d;
+  --color-rose-deep: #9a4b3f;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-lora), "Lora", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-cocoa);
+  font-family: var(--font-body);
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(212, 180, 131, 0.22), transparent 55%),
+    radial-gradient(ellipse at 100% 60%, rgba(201, 138, 125, 0.1), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(179, 151, 108, 0.14), transparent 50%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Focus visible et accessible */
+:focus-visible {
+  outline: 2px solid var(--color-cocoa);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.paper {
+  background-color: var(--color-ivory);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0)),
+    repeating-linear-gradient(0deg, rgba(118, 84, 56, 0.018) 0 2px, transparent 2px 4px);
+  box-shadow:
+    0 1px 2px rgba(85, 59, 38, 0.06),
+    0 12px 32px -12px rgba(85, 59, 38, 0.22);
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #8a6a3e 0%, #b3976c 35%, #d9bf8f 50%, #b3976c 65%, #8a6a3e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border {
+  border: 1px solid rgba(179, 151, 108, 0.55);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #c9a774 0%, #b3976c 100%);
+  color: #fffaf2;
+  box-shadow: 0 6px 18px -6px rgba(118, 84, 56, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-primary:hover {
+  filter: brightness(1.04);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+}
+
+/* Lueur des cases disponibles */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(212, 180, 131, 0.7),
+      0 0 18px 2px rgba(212, 180, 131, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(212, 180, 131, 1),
+      0 0 28px 6px rgba(212, 180, 131, 0.6);
+  }
+}
+.anim-glow {
+  animation: glow 2.6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.sparkle::before,
+.sparkle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: #fff6df;
+  border-radius: 2px;
+}
+.sparkle::before {
+  width: 2px;
+  height: 100%;
+}
+.sparkle::after {
+  width: 100%;
+  height: 2px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.anim-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-7px);
+  }
+  40%,
+  60% {
+    transform: translateX(7px);
+  }
+}
+.anim-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Les animations peuvent être coupées par l'administrateur */
+.no-anim .anim-glow,
+.no-anim .sparkle,
+.no-anim .anim-shimmer {
+  animation: none !important;
+}
+.no-anim .sparkle {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .sparkle {
+    display: none;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.letter-text {
+  white-space: pre-line;
+}
